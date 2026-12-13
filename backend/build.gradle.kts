@@ -6,6 +6,11 @@ plugins {
     kotlin("plugin.jpa") version "1.9.25"
 }
 
+// Spring Boot 3.5.16 이 관리하는 버전보다 새 보안 패치(같은 계열 안에서만). Boot 를 올릴 때 지워도 되는지 확인.
+extra["tomcat.version"] = "10.1.63"
+extra["jackson-bom.version"] = "2.21.10"
+extra["postgresql.version"] = "42.7.15"
+
 group = "com.bookshare"
 version = "0.0.1-SNAPSHOT"
 
@@ -39,7 +44,7 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.17")
 
     // Web Crawling
-    implementation("org.jsoup:jsoup:1.18.3")
+    implementation("org.jsoup:jsoup:1.23.2")
 
     // JWT
     implementation("io.jsonwebtoken:jjwt-api:0.12.6")
